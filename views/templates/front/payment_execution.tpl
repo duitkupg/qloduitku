@@ -18,11 +18,11 @@
     <form action="{$link->getModuleLink('qloduitku', 'createInvoice', [], true)|escape:'html':'UTF-8'}" method="post">
         <div class="box cheque-box">
             <h3 class="page-subheading">
-                {l s='Duitku | Indonesia rupiah online payment' mod='qloduitku'}
+                {$payment_label|escape:'htmlall':'UTF-8'} {l s='| Indonesia rupiah online payment' mod='qloduitku'}
             </h3>
             <p class="cheque-indent">
                 <strong class="dark">
-                    {l s='You have chosen to pay via duitku online payment.' mod='qloduitku'} {l s='Here is a short summary of your order:' mod='qloduitku'}
+                    {l s='You have chosen to pay with' mod='qloduitku'} {$payment_label|escape:'htmlall':'UTF-8'}. {l s='Here is a short summary of your order:' mod='qloduitku'}
                 </strong>
             </p>
             <p>
@@ -33,7 +33,7 @@
                 {/if}
             </p>
             <p>
-                - {l s='Duitku payment gateway information will be displayed on the next page.' mod='qloduitku'}
+                - {l s='Payment information will be displayed on the next page.' mod='qloduitku'}
                 <br />
                 - {l s='Please confirm your order by clicking "I confirm my order".' mod='qloduitku'}
             </p>

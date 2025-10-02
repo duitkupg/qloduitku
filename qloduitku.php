@@ -40,6 +40,7 @@ class QloDuitku extends PaymentModule {
     public function getContent()
     {
         $html = '';
+        $paymentLabel = strval(Tools::getValue('QloduitkuPaymentLabel'));
         if (Tools::isSubmit('submit'.$this->name)) {
             $merchantCode = strval(Tools::getValue('merchantCode'));
             $apiKey = strval(Tools::getValue('apiKey'));
@@ -55,7 +56,11 @@ class QloDuitku extends PaymentModule {
             }else if (!$expiryPeriod || !Validate::isInt($expiryPeriod) || $expiryPeriod<10 || $expiryPeriod>180) {
                 $this->addLogError('Invalid expiry period value. The value should be in number between 10 to 180. It count in minutes.');
                 $html .= $this->displayError($this->l('Invalid expiry period value. The value should be in number between 10 to 180. It count in minutes.'));
+            } else if (!$paymentLabel) {
+                $this->addLogError('Payment label is required.');
+                $html .= $this->displayError($this->l('Payment label is required.'));
             } else {
+                Configuration::updateValue('QloduitkuPaymentLabel', $paymentLabel);
                 Configuration::updateValue('merchantCode', $merchantCode);
                 Configuration::updateValue('apiKey', $apiKey);
                 Configuration::updateValue('environment', $environment);
@@ -91,6 +96,13 @@ class QloDuitku extends PaymentModule {
                 'title' => $this->l('Duitku credential configurations.'),
             ),
             'input' => array(
+                array(
+                    'type' => 'text',
+                    'label' => $this->l('Payment Label'),
+                    'name' => 'QloduitkuPaymentLabel',
+                    'required' => true,
+                    'hint' => $this->l('This will be displayed on the checkout page.')
+                ),
                 array(
                     'type' => 'text',
                     'label' => $this->l('Merchant Code'),
@@ -163,6 +175,7 @@ class QloDuitku extends PaymentModule {
         );
 
         // Load current value
+        $helper->fields_value['QloduitkuPaymentLabel'] = Configuration::get('QloduitkuPaymentLabel');
         $helper->fields_value['merchantCode'] = Configuration::get('merchantCode');
         $helper->fields_value['apiKey'] = Configuration::get('apiKey');
         $helper->fields_value['environment'] = Configuration::get('environment');
@@ -183,6 +196,7 @@ class QloDuitku extends PaymentModule {
             return false;
         }
 
+        Configuration::updateValue('QloduitkuPaymentLabel', 'Online Payment by Duitku');
         $this->addLogInfo("Duitku module successfully installed.");
         return true;
     }
@@ -190,6 +204,7 @@ class QloDuitku extends PaymentModule {
     public function uninstall()
     {
         if (!parent::uninstall()
+            || !Configuration::deleteByName('QloduitkuPaymentLabel')
             || !Configuration::deleteByName('merchantCode')
             || !Configuration::deleteByName('apiKey')
             || !Configuration::deleteByName('environment')
@@ -214,6 +229,7 @@ class QloDuitku extends PaymentModule {
         }
 
         $this->smarty->assign(array(
+            'payment_label' => Configuration::get('QloduitkuPaymentLabel'),
             'this_path' => $this->_path,
             'this_path_bw' => $this->_path,
             'this_path_ssl' => Tools::getShopDomainSsl(true, true).__PS_BASE_URI__.'modules/'.$this->name.'/'

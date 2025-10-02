@@ -48,7 +48,8 @@ class QloDuitkuPaymentModuleFrontController extends ModuleFrontController
             'this_path' => $this->module->getPathUri(),
             'this_path_bw' => $this->module->getPathUri(),
             'this_path_ssl' => Tools::getShopDomainSsl(true, true).__PS_BASE_URI__.'modules/'.$this->module->name.'/',
-            'restrict_order' => $restrict_order
+            'restrict_order' => $restrict_order,
+            'payment_label' => Configuration::get('QloduitkuPaymentLabel')
         ));
 
         $this->setTemplate('payment_execution.tpl');
