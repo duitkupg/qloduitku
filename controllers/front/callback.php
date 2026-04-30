@@ -27,8 +27,8 @@ class QloDuitkuCallbackModuleFrontController extends ModuleFrontController
         
         if(!empty($merchantCode) && !empty($amount) && !empty($merchantOrderId) && !empty($signature))
         {
-            $stringToSign = $merchantCode . $amount . $merchantOrderId . Configuration::get('apiKey');
-            $hashedString = md5($stringToSign);
+            $stringToSign = $merchantCode . $amount . $merchantOrderId;
+            $hashedString = hash_hmac('sha256',$stringToSign,Configuration::get('apiKey'));
 
             if($signature == $hashedString)
             {
