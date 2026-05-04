@@ -399,7 +399,7 @@ class QloDuitku extends PaymentModule {
         date_default_timezone_set('Asia/Jakarta');
 
         $timestamp = round(microtime(true) * 1000);
-		$signature = hash('sha256', Configuration::get('merchantCode') . $timestamp . Configuration::get('apiKey'));
+		$signature = hash_hmac('sha256', Configuration::get('merchantCode') . $timestamp , Configuration::get('apiKey'));
 
 		$header = array(
 			'x-duitku-signature:' . $signature,
