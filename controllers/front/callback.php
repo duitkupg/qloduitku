@@ -18,6 +18,7 @@ class QloDuitkuCallbackModuleFrontController extends ModuleFrontController
         $merchantOrderId = Tools::getValue('merchantOrderId');
         $signature = Tools::getValue('signature');
         $additionalParam = Tools::getValue('additionalParam');
+        $additionalParam = urldecode($additionalParam);
         $additionalParamJson = json_decode($additionalParam);
         $currencyId = $additionalParamJson->currencyId;
         $customerSecureKey = $additionalParamJson->customerSecureKey;
